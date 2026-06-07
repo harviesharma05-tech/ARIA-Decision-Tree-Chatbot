@@ -113,7 +113,7 @@ start
 ## 👤 Author
 
 **Harvi Sharma** — B.Tech CSE Student  
-[GitHub](https://github.com/yourusername) · [LinkedIn](https://linkedin.com/in/yourusername)
+[GitHub](https://harviesharma05-tech) · [LinkedIn](https://linkedin.com/in/harviesharma)
 
 ---
 
