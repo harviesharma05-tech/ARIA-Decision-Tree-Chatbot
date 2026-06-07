@@ -1,0 +1,235 @@
+{
+  "start": {
+    "message": "Hello! I'm ARIA — Automated Response & Interaction Agent. What can I help you with today?",
+    "options": [
+      { "label": "💻 Tech Help", "next": "tech" },
+      { "label": "🎯 Career Advice", "next": "career" },
+      { "label": "🧠 CS Fun Facts", "next": "funfacts" },
+      { "label": "😂 Tell me a joke", "next": "joke1" }
+    ]
+  },
+
+  "tech": {
+    "message": "Sure! What kind of tech issue are you facing?",
+    "options": [
+      { "label": "🐛 My code has a bug", "next": "bug" },
+      { "label": "🌐 Website not loading", "next": "website" },
+      { "label": "💾 Laptop running slow", "next": "laptop" },
+      { "label": "🔙 Go back", "next": "start" }
+    ]
+  },
+
+  "bug": {
+    "message": "Bugs happen to everyone — even senior devs! Try these steps:",
+    "steps": [
+      "1. Read the error message carefully — it usually tells you exactly what's wrong.",
+      "2. Add console.log() before and after the suspected line.",
+      "3. Google the exact error message — Stack Overflow is your best friend.",
+      "4. Take a break. Seriously. A 10-min walk fixes 40% of bugs."
+    ],
+    "followup": "Did that help?",
+    "options": [
+      { "label": "✅ Yes, fixed it!", "next": "bug_fixed" },
+      { "label": "❌ Still stuck", "next": "bug_stuck" },
+      { "label": "🔙 Back to Tech Help", "next": "tech" }
+    ]
+  },
+
+  "bug_fixed": {
+    "message": "Amazing! That's the debugging mindset right there. 🎉 Remember: every bug you fix makes you a better developer. What next?",
+    "options": [
+      { "label": "🏠 Main Menu", "next": "start" },
+      { "label": "💻 More Tech Help", "next": "tech" }
+    ]
+  },
+
+  "bug_stuck": {
+    "message": "Alright, let's go deeper. When you're truly stuck, try rubber duck debugging — explain your code line by line to an imaginary duck (or a friend). You'll often spot the mistake mid-explanation. Also try: isolating the problematic function and testing it alone with dummy data.",
+    "options": [
+      { "label": "🦆 I'll try rubber duck!", "next": "rubber_duck" },
+      { "label": "🔙 Back to Tech Help", "next": "tech" }
+    ]
+  },
+
+  "rubber_duck": {
+    "message": "The duck never judges. The duck always listens. The duck is wise. 🦆 Good luck — you've got this! Anything else?",
+    "options": [
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "website": {
+    "message": "Website not loading? Let's diagnose. Is it just this site, or all websites?",
+    "options": [
+      { "label": "📍 Just this one site", "next": "website_one" },
+      { "label": "🌐 All websites are down", "next": "website_all" },
+      { "label": "🔙 Back", "next": "tech" }
+    ]
+  },
+
+  "website_one": {
+    "message": "Try these: 1) Check if the site is down for everyone at downdetector.com. 2) Clear your browser cache (Ctrl+Shift+Delete). 3) Try incognito mode. 4) Disable extensions. If none work, the site itself is probably down — not your fault!",
+    "options": [
+      { "label": "✅ It worked!", "next": "bug_fixed" },
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "website_all": {
+    "message": "If ALL websites are down: 1) Restart your router (unplug 30 seconds). 2) Forget and reconnect to WiFi. 3) Try mobile data to confirm it's your network. 4) Check with your ISP. Classic IT advice: have you tried turning it off and on again? 😄",
+    "options": [
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "laptop": {
+    "message": "Slow laptop is painful. What's your situation?",
+    "options": [
+      { "label": "🪟 Windows PC", "next": "laptop_windows" },
+      { "label": "🍎 MacBook", "next": "laptop_mac" },
+      { "label": "🐧 Linux", "next": "laptop_linux" },
+      { "label": "🔙 Back", "next": "tech" }
+    ]
+  },
+
+  "laptop_windows": {
+    "message": "For Windows: 1) Open Task Manager (Ctrl+Shift+Esc) and kill heavy processes. 2) Disable startup apps. 3) Run Disk Cleanup. 4) Check for malware with Windows Defender. 5) If it's old — add an SSD. It's life-changing.",
+    "options": [
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "laptop_mac": {
+    "message": "For Mac: 1) Open Activity Monitor and close heavy apps. 2) Clear ~/Library/Caches. 3) Free up disk space — macOS needs 10GB+ to breathe. 4) Reset SMC. 5) Restart — Macs often run for months without one!",
+    "options": [
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "laptop_linux": {
+    "message": "A Linux user? Respect. 🐧 Run: top or htop to see processes. Use sudo apt autoremove to clear junk. Check disk with df -h. And honestly... just recompile the kernel. (Just kidding. Maybe.)",
+    "options": [
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "career": {
+    "message": "Career questions! I love this. What are you thinking about?",
+    "options": [
+      { "label": "🎓 I'm a CS student", "next": "career_student" },
+      { "label": "💼 Finding internships", "next": "career_internship" },
+      { "label": "📄 Resume tips", "next": "career_resume" },
+      { "label": "🔙 Go back", "next": "start" }
+    ]
+  },
+
+  "career_student": {
+    "message": "Being a CS student is exciting and overwhelming at the same time. Here's what actually matters: Build projects (not just coursework), contribute to GitHub consistently, learn DSA for interviews, and network early. Your GPA matters less than your portfolio in most tech companies.",
+    "options": [
+      { "label": "📁 Tell me about projects", "next": "career_projects" },
+      { "label": "💼 Internship tips", "next": "career_internship" },
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "career_projects": {
+    "message": "Best projects for CS students: 1) A personal portfolio website. 2) A full-stack CRUD app. 3) A data structure visualizer. 4) Anything that solves a REAL problem you have. Tip: Quality > Quantity. 2 great projects > 10 tutorial clones.",
+    "options": [
+      { "label": "🏠 Main Menu", "next": "start" },
+      { "label": "💼 Now tell me about internships", "next": "career_internship" }
+    ]
+  },
+
+  "career_internship": {
+    "message": "For internships (especially in India): Use Internshala, LinkedIn, AngelList, and Unstop. Apply to 20+ companies — rejection is normal. Customize your resume for each role. Cold DM HRs on LinkedIn (it works more than you think!). And apply early — most deadlines are 3 months before the start date.",
+    "options": [
+      { "label": "📄 Resume tips", "next": "career_resume" },
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "career_resume": {
+    "message": "Resume golden rules: 1) One page only. 2) Quantify achievements (e.g., 'Reduced load time by 40%'). 3) Put GitHub link prominently. 4) Skills section: be honest — don't list things you can't talk about. 5) Use action verbs: Built, Designed, Implemented, Optimized. 6) ATS-friendly format — no fancy tables.",
+    "options": [
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "funfacts": {
+    "message": "Oh, I love CS trivia! Pick a topic:",
+    "options": [
+      { "label": "🕰️ History of CS", "next": "fact_history" },
+      { "label": "🔢 Wild Numbers", "next": "fact_numbers" },
+      { "label": "🤖 AI Facts", "next": "fact_ai" },
+      { "label": "🔙 Go back", "next": "start" }
+    ]
+  },
+
+  "fact_history": {
+    "message": "🕰️ Did you know? The first computer bug was a literal bug — a moth found inside a Harvard Mark II computer in 1947 by Grace Hopper's team. They taped it into the logbook with the note: 'First actual case of bug being found.' Grace Hopper also invented one of the first compilers!",
+    "options": [
+      { "label": "🔢 More facts — Numbers!", "next": "fact_numbers" },
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "fact_numbers": {
+    "message": "🔢 Wild number facts: If you counted one billion numbers per second, it would take 31.7 years to count to one trillion. A googol (10^100) is larger than the number of atoms in the observable universe. And there are more possible iterations of a chess game than atoms in the known universe.",
+    "options": [
+      { "label": "🤖 Tell me AI facts", "next": "fact_ai" },
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "fact_ai": {
+    "message": "🤖 AI fact: GPT-4 was trained on roughly 1 trillion words — that's equivalent to reading about 13 million books. The human brain has ~86 billion neurons. A modern GPU like the H100 can perform 4 quadrillion operations per second. And yet... AI still can't reliably count the letter 'r' in 'strawberry'. 🍓",
+    "options": [
+      { "label": "😂 I need a joke now", "next": "joke1" },
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "joke1": {
+    "message": "Why do programmers prefer dark mode?",
+    "options": [
+      { "label": "🤔 Why?", "next": "joke1_punchline" }
+    ]
+  },
+
+  "joke1_punchline": {
+    "message": "Because light attracts bugs! 🐛😂 Want another one?",
+    "options": [
+      { "label": "😂 Yes, another joke!", "next": "joke2" },
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "joke2": {
+    "message": "A SQL query walks into a bar, walks up to two tables and asks...",
+    "options": [
+      { "label": "😬 What does it ask?", "next": "joke2_punchline" }
+    ]
+  },
+
+  "joke2_punchline": {
+    "message": "\"Can I JOIN you?\" 🗃️😂 One more?",
+    "options": [
+      { "label": "😂 One more!", "next": "joke3" },
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  },
+
+  "joke3": {
+    "message": "How many programmers does it take to change a light bulb?",
+    "options": [
+      { "label": "How many?", "next": "joke3_punchline" }
+    ]
+  },
+
+  "joke3_punchline": {
+    "message": "None. That's a hardware problem. 💡😄 Okay I'll stop now. What else can I help with?",
+    "options": [
+      { "label": "🏠 Main Menu", "next": "start" }
+    ]
+  }
+}
